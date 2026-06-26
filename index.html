@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Deep — An Ocean Descent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="style.css"/>
+<script src="script.js" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-dot"></div>
+<canvas id="ocean-canvas"></canvas>
+<div id="progress"></div>
+
+<!-- DEPTH METER -->
+<div id="depth-meter">
+  <div class="depth-label">Depth</div>
+  <div class="depth-track"><div class="depth-fill" id="depth-fill"></div></div>
+  <div id="depth-reading">0m<br>surface</div>
+</div>
+
+<!-- ═══ SECTION 1: SURFACE ═══ -->
+<section class="chapter" id="surface">
+  <!-- Sky -->
+  <div class="layer sky-layer" data-speed="0.3"></div>
+  <!-- Clouds -->
+  <div class="layer" data-speed="0.15" style="top:0;height:40%;">
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+    <div class="cloud c4"></div>
+    <div class="sun"><div class="sun-ray"></div></div>
+    <div class="gull">🕊</div>
+    <div class="gull">🕊</div>
+    <div class="gull">🕊</div>
+  </div>
+  <!-- Water surface -->
+  <div class="layer" data-speed="0.5" style="position:absolute;bottom:0;left:0;right:0;height:50%;">
+    <div class="water-surface">
+      <div class="wave"></div>
+      <div class="wave"></div>
+      <div class="wave"></div>
+    </div>
+  </div>
+  <!-- Hero content -->
+  <div class="para-wrap">
+    <div class="surface-content fade-in">
+      <h1>The<br><em>Deep</em></h1>
+      <p class="sub">Scroll to descend · 11,000 metres below</p>
+    </div>
+  </div>
+  <div class="scroll-cue">
+    Dive in
+    <svg width="16" height="24" viewBox="0 0 16 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 2v20M1 15l7 7 7-7" stroke="rgba(240,250,255,.5)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ═══ SECTION 2: REEF ═══ -->
+<section class="chapter" id="reef">
+  <!-- Light shafts -->
+  <div class="layer reef-bg" data-speed="0.2"></div>
+  <div class="layer" data-speed="0.25">
+    <div class="light-shaft ls1"></div>
+    <div class="light-shaft ls2"></div>
+    <div class="light-shaft ls3"></div>
+    <div class="light-shaft ls4"></div>
+  </div>
+  <!-- Fish -->
+  <div class="layer" data-speed="0.6">
+    <div class="fish f1">🐠</div>
+    <div class="fish f2">🐟</div>
+    <div class="fish f3">🐡</div>
+    <div class="fish f4">🐟</div>
+  </div>
+  <!-- Coral foreground -->
+  <div class="layer coral-layer" data-speed="0.85">
+    <div class="coral">🪸</div>
+    <div class="coral">🌿</div>
+    <div class="coral">🪸</div>
+    <div class="coral">🌊</div>
+    <div class="coral">🪸</div>
+    <div class="coral">🌿</div>
+    <div class="coral">🪸</div>
+    <div class="coral">🌿</div>
+    <div class="coral">🪸</div>
+  </div>
+  <!-- Content -->
+  <div class="para-wrap">
+    <div class="reef-content fade-in">
+      <div class="depth-tag">— 200 metres —</div>
+      <h2>The Coral<br><em>Kingdom</em></h2>
+      <p>Sunlight still reaches here, filtered into cathedral rays. The reef teems with colour — 25% of all marine life calls this narrow band of warm, lit water home.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 3: MIDWATER ═══ -->
+<section class="chapter" id="midwater">
+  <!-- Whale silhouette -->
+  <div class="layer" data-speed="0.3" style="inset:0;display:flex;align-items:flex-end;justify-content:center;">
+    <div class="whale-wrap">
+      <svg class="whale-svg" viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="280" cy="100" rx="240" ry="70" fill="rgba(100,160,220,1)" opacity=".9"/>
+        <ellipse cx="100" cy="100" rx="80" ry="40" fill="rgba(80,140,200,1)"/>
+        <path d="M500 100 Q560 60 590 40 Q570 90 590 140 Q560 120 500 100Z" fill="rgba(80,140,200,1)"/>
+        <ellipse cx="180" cy="145" rx="50" ry="20" fill="rgba(60,120,180,1)" transform="rotate(-30 180 145)"/>
+        <ellipse cx="380" cy="148" rx="40" ry="16" fill="rgba(60,120,180,1)" transform="rotate(20 380 148)"/>
+        <circle cx="200" cy="80" r="8" fill="rgba(20,60,120,1)"/>
+      </svg>
+    </div>
+  </div>
+  <!-- Jellyfish -->
+  <div class="layer" data-speed="0.4">
+    <div class="jelly">🪼</div>
+    <div class="jelly j2">🪼</div>
+    <div class="jelly j3">🪼</div>
+    <div class="jelly j4">🪼</div>
+    <div class="jelly j5">🪼</div>
+  </div>
+  <!-- Content -->
+  <div class="para-wrap">
+    <div class="mid-content fade-in">
+      <h2><span>— 1,000 metres —</span>The Twilight<br>Zone</h2>
+      <p>Light vanishes entirely. Pressure triples with every hundred metres. Yet life here is among the most abundant on Earth — dancing in permanent midnight, invisible to almost every human who has ever lived.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 4: BIOLUMINESCENCE ═══ -->
+<section class="chapter" id="biolum-zone">
+  <!-- Glow orbs -->
+  <div class="layer glow-orbs" data-speed="0.15">
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="orb o3"></div>
+    <div class="orb o4"></div>
+  </div>
+  <!-- Creatures -->
+  <div class="layer" data-speed="0.5">
+    <div class="biolum-creature bc1">✦</div>
+    <div class="biolum-creature bc2">✧</div>
+    <div class="biolum-creature bc3">✦</div>
+    <div class="biolum-creature bc4">✧</div>
+  </div>
+  <!-- Content -->
+  <div class="para-wrap">
+    <div class="biolum-content fade-in">
+      <div class="depth-tag">— 3,000 metres —</div>
+      <h2>Living<br>Light</h2>
+      <p>Down here, creatures make their own stars. 76% of deep-sea animals produce bioluminescence — cold blue fire to hunt, to hide, to find each other in the permanent dark.</p>
+      <div>
+        <div class="glow-stat"><span class="val">76%</span><span class="lbl">Emit light</span></div>
+        <div class="glow-stat"><span class="val">−2°C</span><span class="lbl">Water temp</span></div>
+        <div class="glow-stat"><span class="val">300×</span><span class="lbl">Surface pressure</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 5: ABYSS ═══ -->
+<section class="chapter" id="abyss">
+  <div class="layer pressure-lines" data-speed="0.1"></div>
+  <div class="layer" data-speed="0.35" style="inset:0;">
+    <div class="angler">🦑</div>
+  </div>
+  <div class="para-wrap">
+    <div class="abyss-content fade-in">
+      <h2>The Abyss<em>where nothing should survive</em></h2>
+      <p>At 6,000 metres, water pressure exceeds 600 atmospheres — enough to crush a submarine like a tin can. And yet: snailfish, sea cucumbers, amphipods. Life, stubborn and strange, refuses to end.</p>
+      <div class="pressure-stat">Pressure: 1,086 bar · Depth: 10,924 m</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 6: FLOOR ═══ -->
+<section class="chapter" id="floor">
+  <div class="floor-content fade-in">
+    <div class="reached">You have reached the bottom</div>
+    <h2>The Challenger Deep</h2>
+    <p>The deepest point in any ocean. Deeper than Everest is tall. Only three people have ever been here — fewer humans than have walked on the moon.</p>
+    <p style="margin-top:.8rem;font-size:.85rem;color:rgba(60,100,140,.3);">95% of the ocean floor remains unexplored.</p>
+    <button class="back-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Return to surface</button>
+  </div>
+</section>
+
+</body>
+</html>
